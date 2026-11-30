@@ -154,6 +154,27 @@
       "input": ["keyboard", "mouse", "touch"],
       "shelf": "lab",
       "readme": "lab/tauri-reach/README.md"
+    },
+    {
+      "slug": "dragon-incoming",
+      "title": "Dragon Incoming",
+      "tagline": "Hold a .50 cal nest at the edge of a burning city. Break the eldritch sigils, survive the burn runs, earn reinforcements.",
+      "path": "lab/dragon/game/",
+      "thumb": "lab/thumbs/dragon-incoming.webp",
+      "tags": ["webgl", "shooter", "3d"],
+      "input": ["mouse", "touch"],
+      "players": "1",
+      "shelf": "lab"
+    },
+    {
+      "slug": "dragon-rig",
+      "title": "Dragon Rig",
+      "tagline": "A western dragon built in code from the skeleton out: bones, muscles, skin, wing membrane and a keyframed wingbeat.",
+      "path": "lab/dragon/",
+      "thumb": "lab/thumbs/dragon-rig.webp",
+      "tags": ["webgl", "3d", "visualization"],
+      "input": ["mouse", "touch"],
+      "shelf": "lab"
     }
   ]
 }
