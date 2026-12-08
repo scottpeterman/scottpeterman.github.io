@@ -156,6 +156,17 @@
       "readme": "lab/tauri-reach/README.md"
     },
     {
+      "slug": "inner-prison",
+      "title": "Inner Prison",
+      "tagline": "First-person dark fantasy dungeon crawl. Escape the cell, free the druid, fight on a dice-and-grid board. Work in progress.",
+      "path": "lab/inner-prison/",
+      "thumb": "lab/thumbs/inner-prison.gif",
+      "tags": ["webgl", "rpg", "3d"],
+      "input": ["keyboard", "mouse"],
+      "players": "1",
+      "shelf": "lab"
+    },
+    {
       "slug": "dragon-incoming",
       "title": "Dragon Incoming",
       "tagline": "Hold a .50 cal nest at the edge of a burning city. Break the eldritch sigils, survive the burn runs, earn reinforcements.",
