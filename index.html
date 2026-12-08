@@ -272,110 +272,87 @@
     </div>
   </section>
 
-  <!-- ===== WORK : four builds, shown in the page ===== -->
+  <!-- ===== WORK : three reference projects, shown in the page ===== -->
   <section class="work" id="work">
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Selected work</span>
-        <h2 class="sec">Four systems, built end to end.</h2>
-        <p class="lede">This is not a product catalog. What they show is the approach to my solutions: the problem, the decision it turned on, and the thing running. Each one is a capability I can rebuild for a network that needs it. The first three are the Omega Network Suite: public, GPLv3, a no-server field kit for Linux, macOS and Windows. The fourth is a private build, shown here and walked through on request.</p>
+        <h2 class="sec">Three reference projects, built end to end.</h2>
+        <p class="lede">This is not a product catalog. Each one shows the approach: the problem, the decision it turned on, and the thing running against real gear. All three are public, GPLv3, and in use. Each is a capability I can rebuild for a network that needs it.</p>
       </div>
 
-      <!-- MAP -->
+      <!-- TRACK : netlapse -->
       <article class="proof reveal">
         <div class="rail">
           <div class="fig">FIG.01</div>
-          <div class="verb">Map</div>
-          <div class="stacktag">Go core · C ABI<br>C++ · Qt 6<br>SSH + SNMP<br>Qt WebEngine</div>
+          <div class="verb">Track</div>
+          <div class="stacktag">Python · FastAPI<br>SQLite · git store<br>TextFSM · 1,276 templates<br>REST · WebSocket · MCP</div>
         </div>
         <div class="body">
-          <h3>Discovery and topology mapping as a native application</h3>
-          <p class="prob">Discovery engines get written into whatever app needs them, so the crawl can't be driven from a job runner, a CLI, or a second UI without being rewritten. And the map is usually a picture — not a document another tool can read.</p>
+          <h3>Network state, versioned and queryable at any point in time</h3>
+          <p class="prob">Config backup answers "what changed?" with a text diff, and only for config. Everything else the network knows (ARP, BGP, routes, LLDP, interfaces) is state you can't query, can't version, and can't trust. An Oxidized replacement has to start there.</p>
           <div class="decision">
             <span class="dk">The decision</span>
-            <p>Build the crawl engine once in Go, expose it across a narrow C ABI, and let a C++/Qt application and a headless CLI be two front ends over the same core — so discovery is a library, not a feature of one binary. SSH and SNMP collect side by side, with OIDs already validated against Junos, IOS and EOS. The map JSON schema is treated as a contract, because other tools consume it; the viewer is a separate, loosely coupled executable, and export and merge are first-class.</p>
+            <p>Make any CLI output a first-class record. Define a capture and it's collected on a schedule, parsed, stored as raw text and structured JSON, and <em>semantically</em> diffed: a peer dropping to Idle with its prefix count going to zero, not a timer ticking. One versioned store feeds every view, so the topology map, search, change feed and diff can all be asked about any stored moment. The same route tables drive a forwarding model: longest-prefix match on every device, leaf to leaf in both directions, showing asymmetric returns, single-uplink paths and black holes without touching a device. An MCP server gives Claude read-only access, with human approval on every collection.</p>
           </div>
           <figure class="shot">
-            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/omegamaps/refs/heads/main/screenshots/omegamaps.gif" data-full="https://raw.githubusercontent.com/scottpeterman/omegamaps/refs/heads/main/screenshots/omegamaps.gif" alt="Native Qt discovery and topology mapping application.">
-            <figcaption><b>live crawl → topology → export</b> <span>Go · C · C++ · Qt 6 · Linux, macOS, Windows</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/omegamaps/refs/heads/main/screenshots/omegamaps.gif" target="_blank" rel="noopener">open ↗</a></figcaption>
+            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/netlapse/refs/heads/main/screenshots/netlapse_tour.gif" data-full="https://raw.githubusercontent.com/scottpeterman/netlapse/refs/heads/main/screenshots/netlapse_tour.gif" alt="Netlapse tour: dashboard, LLDP topology, forwarding matrix, semantic diff, One Search and the Template Lab.">
+            <figcaption><b>collect → parse → version → diff → forward</b> <span>Python · FastAPI · SQLite · self-hosted</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/netlapse/refs/heads/main/screenshots/netlapse_tour.gif" target="_blank" rel="noopener">open ↗</a></figcaption>
           </figure>
           <div class="links">
-            <a class="chip" href="https://github.com/scottpeterman/omegamapsqt" target="_blank" rel="noopener">omegamapsqt ↗</a>
-            <span class="chip mut">public · GPLv3</span>
+            <a class="chip" href="https://github.com/scottpeterman/netlapse" target="_blank" rel="noopener">netlapse ↗</a>
+            <span class="chip mut">public · GPLv3 · in production</span>
           </div>
         </div>
       </article>
 
-      <!-- CONNECT -->
+      <!-- MAP : securecartography2 -->
       <article class="proof reveal">
         <div class="rail">
           <div class="fig">FIG.02</div>
-          <div class="verb">Connect</div>
-          <div class="stacktag">Go core · C ABI<br>C++ · Qt 6<br>SSH · telnet · serial<br>encrypted vault</div>
+          <div class="verb">Map</div>
+          <div class="stacktag">Python · PyQt6<br>SNMP v2c/v3 · SSH<br>tfsm_fire<br>Cytoscape.js</div>
         </div>
         <div class="body">
-          <h3>A native terminal for engineers who live in PuTTY</h3>
-          <p class="prob">Most network engineers are on Windows, and most of them are still in PuTTY — because nothing native replaced it. My own first attempt bundled the terminal, the mapper and the collector into one Go application, and it taught me the lesson the hard way: a terminal that also tries to be everything else does none of it well.</p>
+          <h3>Discovery, topology and attached-device inventory with zero infrastructure</h3>
+          <p class="prob">The first question on any unfamiliar network is what's connected to what, and what's plugged into every port. Answering it usually means standing up a server, a database and a monitoring product before you've learned anything. Mixed-vendor estates make it worse: a CDP-only Cisco next to an LLDP-only Arista leaves holes in every map.</p>
           <div class="decision">
             <span class="dk">The decision</span>
-            <p>Split it. The terminal became a widget first and an application second, so the emulator is a reusable component rather than a feature of one binary. The application on top does one job: tabbed SSH, telnet and serial sessions that know their connection state, a session tree, an encrypted credential vault, and per-session logging — the same build on Linux, macOS and Windows. Mapping and capture moved into their own applications that share the map schema instead of the process.</p>
+            <p>A desktop app you <span class="mono">pip install</span> and point at a seed IP. It crawls over SNMP with SSH fallback, through jump hosts, and fills the CDP/LLDP gaps from BGP, OSPF and EIGRP neighbor tables. A second SSH pass pulls config, inventory, MAC and ARP, and turns them into an attached-devices report: every endpoint by switch port, with vendor, category and IP. The map is an interactive layout you arrange once; the Draw.io export matches your layout instead of computing its own.</p>
           </div>
           <figure class="shot">
-            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/omegasshqt/refs/heads/main/screenshots/slides.gif" data-full="https://raw.githubusercontent.com/scottpeterman/omegasshqt/refs/heads/main/screenshots/slides.gif" alt="Tabbed SSH sessions, session tree and credential vault in the native Qt terminal.">
-            <figcaption><b>session tree → tabs → vault → logging</b> <span>Go · C · C++ · Qt 6 · Linux, macOS, Windows</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/omegasshqt/refs/heads/main/screenshots/slides.gif" target="_blank" rel="noopener">open ↗</a></figcaption>
+            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/map_viewer_light.png" data-full="https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/map_viewer_light.png" alt="Secure Cartography map viewer with vendor-colored topology.">
+            <figcaption><b>discover → inventory → arrange → export</b> <span>Python · PyQt6 · PyPI: seccart2</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/map_viewer_light.png" target="_blank" rel="noopener">open ↗</a></figcaption>
           </figure>
           <div class="links">
-            <a class="chip" href="https://github.com/scottpeterman/omegasshqt" target="_blank" rel="noopener">omegasshqt ↗</a>
+            <a class="chip" href="https://github.com/scottpeterman/securecartography2" target="_blank" rel="noopener">securecartography2 ↗</a>
+            <a class="chip" href="https://pypi.org/project/seccart2/" target="_blank" rel="noopener">pypi: seccart2 ↗</a>
             <span class="chip mut">public · GPLv3</span>
           </div>
         </div>
       </article>
 
-      <!-- ARCHIVE -->
+      <!-- CONNECT : pathfinderssh -->
       <article class="proof reveal">
         <div class="rail">
           <div class="fig">FIG.03</div>
-          <div class="verb">Archive</div>
-          <div class="stacktag">Go core · C ABI<br>C++ · Qt 6<br>TextFSM · scoring<br>SQLite</div>
+          <div class="verb">Connect</div>
+          <div class="stacktag">Go · single binary<br>Fyne<br>SSH · telnet · serial<br>keyring vault</div>
         </div>
         <div class="body">
-          <h3>Config and state archiving you can carry into a new network</h3>
-          <p class="prob">On a new engagement, the first week goes to finding out what's actually running. Configs aren't collected, there's no history, and the ARP and MAC tables live on the screen of whoever last ran the command. A server-side archive is the right answer eventually — but you need the answer before anyone hands you a server.</p>
+          <h3>The terminal that maps your network</h3>
+          <p class="prob">The daily work of network engineering is spread over half a dozen tools: one to connect, one to see what's cabled to what, one to grab configs, one to find where an IP lives. None of them know about each other, and most need something installed that a locked-down jump box won't allow.</p>
           <div class="decision">
             <span class="dk">The decision</span>
-            <p>A desktop archive in the CatTools tradition, read-only by design so it can be pointed at a network nobody has vouched for yet. It pulls configs and show output, keeps every version, and diffs what changed. ARP and MAC tables are parsed into searchable records by a template-scoring engine ported to Go — the output selects the template, not the engineer. Inventory comes straight from a mapping crawl, so the map feeds the archive with no retyping.</p>
+            <p>One Go binary, no runtime, no server, no agent. A saved session tree on the left; terminal, discovery crawl, config capture and live topology map running side by side in the same process, any of them detachable without dropping the session. The crawl fingerprints each platform, walks CDP/LLDP, and records which credential worked. Capture goes to a content-addressed store, so an unchanged estate stores nothing and says so. Then the loop closes: click a node on the map and a session opens to it, platform already identified.</p>
           </div>
           <figure class="shot">
-            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/omegacatqt/refs/heads/main/screenshots/capture1.png" data-full="https://raw.githubusercontent.com/scottpeterman/omegacatqt/refs/heads/main/screenshots/capture1.png" alt="Config and show-output archive with version history and parsed ARP/MAC records.">
-            <figcaption><b>capture → version → diff → parse</b> <span>Go · C · C++ · Qt 6 · Linux, macOS, Windows</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/omegacatqt/refs/heads/main/screenshots/capture1.png" target="_blank" rel="noopener">open ↗</a></figcaption>
+            <img loading="lazy" src="https://raw.githubusercontent.com/scottpeterman/pathfinderssh/refs/heads/main/screenshots/slides.gif" data-full="https://raw.githubusercontent.com/scottpeterman/pathfinderssh/refs/heads/main/screenshots/slides.gif" alt="PathfinderSSH: session tree, terminal, crawl, capture and topology map in one window.">
+            <figcaption><b>crawl → map → click → session</b> <span>Go · Fyne · Linux, macOS, Windows</span> <button class="zoom" type="button">expand ⤢</button> <a href="https://raw.githubusercontent.com/scottpeterman/pathfinderssh/refs/heads/main/screenshots/slides.gif" target="_blank" rel="noopener">open ↗</a></figcaption>
           </figure>
           <div class="links">
-            <a class="chip" href="https://github.com/scottpeterman/omegacatqt" target="_blank" rel="noopener">omegacatqt ↗</a>
-            <span class="chip mut">public · GPLv3</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- TRACK -->
-      <article class="proof reveal">
-        <div class="rail">
-          <div class="fig">FIG.04</div>
-          <div class="verb">Track</div>
-          <div class="stacktag">Python<br>SQLite<br>TextFSM<br>REST API</div>
-        </div>
-        <div class="body">
-          <h3>A searchable state-tracking machine for everything that isn't config</h3>
-          <p class="prob">Config backup answers "what changed?" with a text diff, and only for config. Everything else the network knows — ARP, BGP, routes, LLDP, interfaces — is state you can't query, can't version, and can't trust.</p>
-          <div class="decision">
-            <span class="dk">The decision</span>
-            <p>Make any CLI output a first-class record. Define a template and it's collected, parsed, versioned, and <em>semantically</em> diffed — a peer dropping to Idle, not a timer ticking. Every parse is scored on records, fields, population and consistency, so the platform tells you whether its own data is even true, with a template lab for fixing the ones that aren't. All of it API-addressable, so it becomes the source of truth other automation reads.</p>
-          </div>
-          <figure class="shot">
-            <img loading="lazy" src="netlaps-slides.gif" data-full="netlaps-slides.gif" alt="Template lab scoring a parse against raw CLI output, with the parsed records beside it.">
-            <figcaption><b>collect → parse → score → semantic diff</b> <span>Python · SQLite · TextFSM · self-hosted</span> <button class="zoom" type="button">expand ⤢</button> <a href="netlaps-slides.gif" target="_blank" rel="noopener">open ↗</a></figcaption>
-          </figure>
-          <div class="links">
-            <span class="chip mut">private build · walkthrough on request</span>
+            <a class="chip" href="https://github.com/scottpeterman/pathfinderssh" target="_blank" rel="noopener">pathfinderssh ↗</a>
+            <span class="chip mut">public · GPLv3 · binaries</span>
           </div>
         </div>
       </article>
@@ -384,25 +361,21 @@
       <div class="foundation reveal">
         <div class="fk">One foundation</div>
         <div class="fbody">
-          <p>These aren't four tools — they're <b>one set of reusable primitives</b> applied four times. I'd rather everything spoke RESTCONF; operational reality is SSH-first, so <b>parsing is the first-class citizen</b> — the output selects the template, not the engineer. Underneath sits a hardened, vendor-agnostic SSH client and a structured artifact that carries the contract between stages. Each one is built to be a <b>platform, not a script</b>: something automation can consume reliably, and the next engineer can pick up and extend.</p>
-
-          <p>The real test of a primitive is whether it survives being pulled out and handed to someone else. The terminal core is a standalone Qt widget that owns no pty, with PySide6 wrappers, so a Python developer with no compiler and no Qt installed gets a native terminal in one <span class="mono">pip install</span> — I built it because I started out on Windows with no terminal options at all while writing automation tooling. The same <span class="mono">Go core → C ABI → C++/Qt</span> model carries all three public applications above: engine once, front ends many, shipping on Linux, macOS and Windows.</p>
-          <div class="links">
-            <a class="chip" href="https://github.com/scottpeterman/anytermqt" target="_blank" rel="noopener">anytermqt ↗</a>
-            <a class="chip" href="https://github.com/scottpeterman/anyeditqt" target="_blank" rel="noopener">anyeditqt ↗</a>
-          </div>
+          <p>These aren't three tools. They're <b>one set of reusable primitives</b> applied three times. I'd rather everything spoke RESTCONF, but operational reality is SSH-first, so <b>parsing is the first-class citizen</b>: the output selects the template, not the engineer. Underneath sits a hardened, vendor-agnostic SSH client and a structured artifact that carries the contract between stages. Each one is built to be a <b>platform, not a script</b>: something automation can consume reliably, and the next engineer can pick up and extend.</p>
         </div>
       </div>
 
-      <!-- where it started -->
+      <!-- native descendants -->
       <div class="foundation reveal">
-        <div class="fk">Where it started</div>
+        <div class="fk">Omega Network Suite</div>
         <div class="fbody">
-          <p>The first two tools were Python, written at night in a hotel room during AutoCon 2. <b>Secure Cartography</b> maps a network over SNMP and SSH, jump hosts included, and is the ancestor of the mapping application above. <b>Terminal Telemetry</b> puts a live telemetry feed beside the SSH session, with user-built widgets and platform packs so any vendor can be added without code. Both were rebuilt from the ground up in 2026 and ship on PyPI. The Go predecessor to the Omega applications is still published as portable binaries for machines where you can't install anything.</p>
+          <p>PathfinderSSH taught the lesson that a terminal which also tries to be everything else does none of it well. The <b>Omega Network Suite</b> splits it into native Qt 6 applications on a <span class="mono">Go core → C ABI → C++/Qt</span> model: engine once, front ends many. Mapping, terminal and config archive ship separately on Linux, macOS and Windows, including the Microsoft Store. The terminal core is a standalone Qt widget with PySide6 wrappers, so a Python developer gets a native terminal in one <span class="mono">pip install</span>.</p>
           <div class="links">
-            <a class="chip" href="https://github.com/scottpeterman/securecartography2" target="_blank" rel="noopener">securecartography2 ↗</a>
+            <a class="chip" href="https://github.com/scottpeterman/omegamapsqt" target="_blank" rel="noopener">omegamapsqt ↗</a>
+            <a class="chip" href="https://github.com/scottpeterman/omegasshqt" target="_blank" rel="noopener">omegasshqt ↗</a>
+            <a class="chip" href="https://github.com/scottpeterman/omegacatqt" target="_blank" rel="noopener">omegacatqt ↗</a>
+            <a class="chip" href="https://github.com/scottpeterman/anytermqt" target="_blank" rel="noopener">anytermqt ↗</a>
             <a class="chip" href="https://github.com/scottpeterman/terminaltelemetry2" target="_blank" rel="noopener">terminaltelemetry2 ↗</a>
-            <a class="chip" href="https://github.com/scottpeterman/pathfinderssh" target="_blank" rel="noopener">pathfinderssh ↗</a>
           </div>
         </div>
       </div>
